@@ -1,0 +1,103 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>상속 농지 양도세 계산기: 언제 팔면 세금이 얼마나 다를까 (2028년 개정 반영) · 모두의 농지</title><meta name="description" content="부모님 농지를 물려받은 사람을 위한 법과 통계 이야기"><meta property="og:site_name" content="모두의 농지">
+<link rel="stylesheet" href="../style.css"><!--seo--><link rel="canonical" href="https://forestall.co.kr/posts/tax-calculator.html"><link rel="alternate" type="application/rss+xml" title="모두의 농지" href="https://forestall.co.kr/feed.xml"><meta property="og:type" content="article"><meta property="og:title" content="상속 농지 양도세 계산기: 언제 팔면 세금이 얼마나 다를까 (2028년 개정 반영)"><meta property="og:description" content="부모님께 물려받은 농지를 팔 때 내는 양도소득세를 어림해 보고, 파는 시기에 따라 얼마나 달라지는지 비교하는 계산기입니다. 2028년 1월 1일부터 바뀌는 세율까지 반영했습니다."><meta property="og:url" content="https://forestall.co.kr/posts/tax-calculator.html"><meta property="og:image" content="https://forestall.co.kr/images/og-default.png"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><!--/seo--></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html">모두의 농지</a><span>forest of all</span></div></header>
+<main class="wrap"><article><a class="back" href="../index.html">← 첫 화면으로</a><div class="meta">무료 계산기 · 2026-12-30</div><h1>상속 농지 양도세 계산기: 언제 팔면 세금이 얼마나 다를까 (2028년 개정 반영)</h1><p>부모님께 물려받은 농지를 팔 때 내는 양도소득세를 어림해 보고, 파는 시기에 따라 얼마나 달라지는지 비교하는 계산기입니다. 2028년 1월 1일부터 바뀌는 세율까지 반영했습니다.</p>
+<p>적은 내용은 이 화면에서만 계산하며 어디에도 보내거나 저장하지 않습니다.</p>
+<style>
+.calc{margin:24px 0;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.calc .f{margin:0 0 18px}.calc label,.calc legend{display:block;font-weight:700;margin:0 0 4px;padding:0}
+.calc small{display:block;color:var(--muted);font-size:14px;line-height:1.6}
+.calc input[type=date],.calc input[type=text]{width:100%;max-width:320px;min-height:46px;padding:8px 12px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--muted);border-radius:8px}
+.calc fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
+.calc .r label{display:inline-flex;align-items:center;gap:6px;font-weight:400;margin:0 16px 0 0;min-height:44px}
+.calc input[type=radio]{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.calc button{font:inherit;font-weight:700;min-height:48px;padding:8px 24px;border:0;border-radius:999px;background:var(--accent);color:var(--bg);cursor:pointer}
+.calc :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#err{color:#b3261e;font-weight:700;margin:12px 0 0}#err:empty{display:none}
+@media (prefers-color-scheme:dark){#err{color:#ffb4ab}}
+#out .big{font-size:26px;font-weight:700;line-height:1.4;margin:4px 0 8px}
+#out td:last-child,#out th:last-child{text-align:right;white-space:nowrap}
+#out tr.me td{font-weight:700;background:var(--card)}
+</style>
+<form class="calc" id="calc" novalidate>
+<div class="f"><label for="d0">부모님이 돌아가신 날</label><input type="date" id="d0" required></div>
+<div class="f"><label for="d1">팔려는 날</label><input type="date" id="d1" required><small>잔금을 받는 날과 등기를 넘기는 날 가운데 빠른 날</small></div>
+<div class="f"><label for="sell">팔 가격 (만 원)</label><input type="text" id="sell" inputmode="numeric" autocomplete="off" required><small id="sellk"></small></div>
+<div class="f"><label for="buy">상속받을 때의 땅값 (만 원)</label><input type="text" id="buy" inputmode="numeric" autocomplete="off" required><small id="buyk"></small><small>상속세 신고 때 평가한 금액. 신고하지 않았다면 대개 그해 개별공시지가 × 면적</small></div>
+<div class="f"><label for="cost">들어간 비용 (만 원)</label><input type="text" id="cost" inputmode="numeric" autocomplete="off" value="0"><small>취득세, 중개보수처럼 증빙이 있는 비용. 모르면 0</small></div>
+<div class="f"><label for="share">내 지분 (%)</label><input type="text" id="share" inputmode="decimal" autocomplete="off" value="100"><small>형제가 나눠 가졌다면 내 몫만. 가격과 비용은 땅 전체로 적으세요</small></div>
+<fieldset class="r"><legend>부모님이 농지 가까이 살며 8년 이상 직접 농사지으셨나요?</legend><label><input type="radio" name="p8" value="y">예</label><label><input type="radio" name="p8" value="n">아니오</label><label><input type="radio" name="p8" value="u" checked>모름</label><small>근로소득과 사업소득을 합쳐 3,700만 원 이상이었던 해는 빼고 셉니다</small></fieldset>
+<fieldset class="r"><legend>상속받은 뒤 내가 농지 가까이 살며 계속 직접 농사짓고 있나요?</legend><label><input type="radio" name="me" value="y">예, 1년 이상</label><label><input type="radio" name="me" value="n" checked>아니오</label></fieldset>
+<fieldset class="r"><legend>농지은행에 8년 이상 맡겼나요?</legend><label><input type="radio" name="bank" value="y">예</label><label><input type="radio" name="bank" value="n" checked>아니오</label></fieldset>
+<fieldset class="r"><legend>주거·상업·공업지역 땅인가요?</legend><label><input type="radio" name="urban" value="y">예</label><label><input type="radio" name="urban" value="n" checked>아니오</label><label><input type="radio" name="urban" value="u">모름</label><small>토지이용계획확인서에 나옵니다</small></fieldset>
+<button type="submit">계산하기</button>
+<p id="err" role="alert"></p>
+</form>
+<div id="out" aria-live="polite"></div>
+<h2>세 가지 날짜가 세금을 가릅니다</h2>
+<ul><li><b>상속받은 날부터 3년.</b> 부모님이 8년 이상 직접 지으신 땅이라면, 내가 농사짓지 않아도 이날까지 팔 때 부모님의 경작 기간을 이어받아 감면받을 수 있습니다. 한도는 한 해 1억 원입니다.</li><li><b>상속받은 날부터 5년.</b> 직접 짓지 않은 상속 농지도 이 안에 팔면 세율이 무거운 비사업용 토지로 보지 않습니다.</li><li><b>2028년 1월 1일.</b> 비사업용 토지의 세율이 기본세율 + 10%포인트에서 + 20%포인트로 오르고, 장기보유 공제가 없어집니다.</li></ul>
+<h2>이 계산기가 넣지 않은 것</h2>
+<ul><li>같은 해에 판 다른 부동산, 이미 받은 감면(5년 합계 2억 원 한도)</li><li>부모님이 땅을 산 지 2년이 안 됐을 때의 단기 세율, 지정지역 추가 세율</li><li>주거·상업·공업지역에 편입된 땅의 감면 일부 적용</li><li>농사를 짓다가 그만둔 경우의 기간 계산</li><li>지방소득세는 양도소득세의 10%로 어림했습니다</li></ul>
+<h2>함께 읽을 글</h2>
+<ul><li><a href="3-3.html">팔기: 2028년부터 오르는 세금, 상속 농지는 3년·5년·8년이 기준이다</a></li><li><a href="farmland-note.html">상속 농지 결정 노트 (PDF 13쪽, 무료)</a></li><li><a href="3-1.html">직접 짓기, 맡기기, 팔기, 연금: 네 가지 길을 고르는 기준</a></li></ul>
+<p>근거: <a href="https://www.law.go.kr/법령/소득세법/제104조">소득세법</a> 제55조·제95조·제103조·제104조(현행 조문과 2028. 1. 1. 시행 조문), <a href="https://www.law.go.kr/법령/소득세법시행령/제168조의6">같은 법 시행령</a> 제162조·제168조의6·제168조의8·제168조의14, <a href="https://www.law.go.kr/법령/조세특례제한법/제69조">조세특례제한법</a> 제69조·제133조, 같은 법 시행령 제66조. 2026년 12월 30일 국가법령정보센터에서 확인했습니다.</p>
+<script>
+/*engine*/
+var B=[[1400,.06,0],[5000,.15,84],[8800,.24,624],[15000,.35,1536],[30000,.38,3706],[50000,.40,9406],[100000,.42,17406],[Infinity,.45,38406]];
+function tax(b,add){if(b<=0)return 0;var lo=0;for(var i=0;i<B.length;i++){if(b<=B[i][0])return B[i][2]+(b-lo)*B[i][1]+b*add;lo=B[i][0]}}
+function addY(s,n){var p=s.split('-').map(Number),y=p[0]+n,l=new Date(Date.UTC(y,p[1],0)).getUTCDate();return y+'-'+String(p[1]).padStart(2,'0')+'-'+String(Math.min(p[2],l)).padStart(2,'0')}
+function addD(s,n){var d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function calc(v,date){
+ var y=0;while(y<60&&addY(v.d0,y+1)<=date)y++;
+ var in3=date<=addY(v.d0,3),in5=date<=addY(v.d0,5),urban=v.urban!=='n';
+ var why,biz=true;
+ if(in5)why='상속받은 날부터 5년 안';
+ else if(v.p8==='y'&&!urban)why='부모님이 8년 이상 직접 경작';
+ else if(v.bank==='y'&&!urban)why='농지은행에 8년 이상 위탁';
+ else if(v.me==='y'&&!urban)why='상속 후 계속 직접 경작';
+ else{biz=false;why='5년이 지났고 예외에 해당하지 않음'}
+ var gain=Math.max(0,(v.sell-v.buy-v.cost)*v.share/100),y28=date>='2028-01-01';
+ var rate=y>=3&&(biz||!y28)?Math.min(.30,y*.02):0,ltd=gain*rate,base=Math.max(0,gain-ltd-250);
+ var t=tax(base,biz?0:(y28?.2:.1)),cut=(!urban&&((v.p8==='y'&&(in3||v.me==='y'))||(v.me==='y'&&y>=8)))?Math.min(t,10000):0;
+ return{date:date,years:y,biz:biz,why:why,gain:gain,rate:rate,ltd:ltd,base:base,tax:t,cut:cut,net:t-cut,local:(t-cut)*.1,total:(t-cut)*1.1}}
+/*end*/
+(function(){
+var $=function(i){return document.getElementById(i)},f=$('calc');
+function num(i){var s=$(i).value.replace(/[,\s]/g,'');return /^\d+(\.\d+)?$/.test(s)?+s:NaN}
+function won(m){var w=Math.round(m),e=Math.floor(w/10000),r=w%10000;return !w?'0원':(e?e.toLocaleString()+'억':'')+(e&&r?' ':'')+(r?r.toLocaleString()+'만':'')+' 원'}
+function kd(s){var p=s.split('-').map(Number);return p[0]+'년 '+p[1]+'월 '+p[2]+'일'}
+function rv(n){return f.querySelector('input[name='+n+']:checked').value}
+['sell','buy'].forEach(function(i){$(i).addEventListener('input',function(){var n=num(i);$(i+'k').textContent=n>0?won(n):''})});
+f.addEventListener('submit',function(e){e.preventDefault();$('err').textContent='';$('out').innerHTML='';
+ var v={d0:$('d0').value,d1:$('d1').value,sell:num('sell'),buy:num('buy'),cost:$('cost').value.trim()?num('cost'):0,share:num('share'),p8:rv('p8'),me:rv('me'),bank:rv('bank'),urban:rv('urban')};
+ function bad(m,i){$('err').textContent=m;$(i).focus()}
+ if(!v.d0)return bad('부모님이 돌아가신 날을 적어 주세요.','d0');
+ if(v.d0<'1985-01-01')return bad('1985년 이후에 상속받은 땅만 계산할 수 있습니다.','d0');
+ if(!v.d1)return bad('팔려는 날을 적어 주세요.','d1');
+ if(v.d1<=v.d0)return bad('팔려는 날은 돌아가신 날보다 뒤여야 합니다.','d1');
+ if(v.d1<'2026-01-01')return bad('2026년 이후에 파는 경우만 계산할 수 있습니다.','d1');
+ if(!(v.sell>0))return bad('팔 가격을 숫자로 적어 주세요.','sell');
+ if(!(v.buy>=0))return bad('상속받을 때의 땅값을 숫자로 적어 주세요.','buy');
+ if(!(v.cost>=0))return bad('비용을 숫자로 적어 주세요.','cost');
+ if(!(v.share>0&&v.share<=100))return bad('지분은 0보다 크고 100 이하인 숫자로 적어 주세요.','share');
+ var r=calc(v,v.d1),h='<h2>계산 결과</h2>';
+ if(r.gain<=0){$('out').innerHTML=h+'<p class="big">낼 양도소득세 0원</p><p>상속받을 때의 땅값과 비용을 빼면 남는 이익이 없습니다.</p>';return}
+ h+='<p>'+kd(v.d1)+'에 팔면'+(v.share<100?' (내 지분 '+v.share+'%)':'')+'</p><p class="big">약 '+won(r.total)+'</p>';
+ h+='<div class="tbl"><table><tbody><tr><td>양도차익</td><td>'+won(r.gain)+'</td></tr><tr><td>장기보유 공제 ('+Math.round(r.rate*100)+'%)</td><td>- '+won(r.ltd)+'</td></tr><tr><td>기본공제</td><td>- 250만 원</td></tr><tr><td>과세표준</td><td>'+won(r.base)+'</td></tr><tr><td>비사업용 토지인가</td><td>'+(r.biz?'아님':'해당')+'</td></tr><tr><td>양도소득세</td><td>'+won(r.tax)+'</td></tr><tr><td>8년 자경 감면</td><td>- '+won(r.cut)+'</td></tr><tr><td>지방소득세</td><td>'+won(r.local)+'</td></tr></tbody></table></div>';
+ h+='<p>비사업용 판단: '+r.why+'.</p>';
+ if(v.p8==='u'){var w={};for(var k in v)w[k]=v[k];w.p8='y';var a=calc(w,v.d1);if(Math.round(a.total)!==Math.round(r.total))h+='<p><b>부모님의 8년 경작을 증명할 수 있다면 약 '+won(a.total)+'으로 줄 수 있습니다.</b> 지금 결과는 증명하지 못한 경우로 계산했습니다.</p>'}
+ if(v.urban!=='n')h+='<p><b>용도지역을 꼭 확인하세요.</b> 주거·상업·공업지역 땅은 예외와 감면이 제한될 수 있어, 적용하지 않은 금액으로 계산했습니다.</p>';
+ var T=new Date(),td=T.getFullYear()+'-'+String(T.getMonth()+1).padStart(2,'0')+'-'+String(T.getDate()).padStart(2,'0');
+ var L=[[v.d1,'입력한 날'],[addY(v.d0,3),'3년이 되는 날'],[addD(addY(v.d0,3),1),'3년이 지난 다음 날'],[addY(v.d0,5),'5년이 되는 날'],[addD(addY(v.d0,5),1),'5년이 지난 다음 날'],['2027-12-31','세율이 오르기 전날'],['2028-01-01','세율이 오르는 날']],S={};
+ L.forEach(function(x){if(x[0]>=td||x[0]===v.d1)S[x[0]]=S[x[0]]?S[x[0]]+', '+x[1]:x[1]});
+ h+='<h2>같은 가격에 판다면, 날짜별 세금</h2><div class="tbl"><table><thead><tr><th>파는 날</th><th>세금 (지방소득세 포함)</th></tr></thead><tbody>';
+ Object.keys(S).sort().forEach(function(d){h+='<tr'+(d===v.d1?' class="me"':'')+'><td>'+kd(d)+'<br><small>'+S[d]+'</small></td><td>'+won(calc(v,d).total)+'</td></tr>'});
+ h+='</tbody></table></div><p>빨리 팔라는 뜻이 아닙니다. 땅값과 가족의 사정이 세금보다 중요할 수 있습니다. 기준일이 가까우면 하루 차이로 결과가 달라지니 계약 전에 세무사에게 날짜를 확인하세요.</p>';
+ $('out').innerHTML=h;$('out').scrollIntoView({block:'start'})});
+})();
+</script>
+<div class="note">어림 계산이며 세무 상담이 아닙니다. 신고와 계약 전에 세무사나 국세상담센터(126)에서 확인하세요.</div><p><a class="ask" href="https://docs.google.com/forms/d/e/1FAIpQLSf7gcZzMaoO86axwBNRMnHjJcVsTW0GQNivDiAqiwM-rBK7sw/viewform" target="_blank" rel="noopener">궁금한 점 보내기</a> 개인정보는 쓰지 마세요. 자주 나오는 질문은 연재 글로 답합니다.</p></article></main>
+<footer><div class="wrap">글은 일반 정보이며 개별 상담이 아닙니다. 법령·통계는 각 글의 기준일 기준입니다.<br>© 권오진 · 모두의 농지 · forestall.co.kr</div></footer>
+</body></html>
